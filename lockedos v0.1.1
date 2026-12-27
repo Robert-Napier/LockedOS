@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LockedOS</title>
+<meta name="claude:search" content="LockedOS is a dark productivity planner for students and athletes. Add tasks, see a week of school and sports events, and run 25 or 50 minute focus sessions. A to-do list, study timer and daily dashboard in one.">
+<style>
+:root{color-scheme:dark;--bg:#0e0e12;--card:#16161c;--line:#ffffff14;--text:#f2f1f6;--mute:#918e9e;--accent:#9d8cd9;--soft:#9d8cd91f;--bad:#e89a9a;--sport:#8fbfae;
+box-sizing:border-box;background:var(--bg);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:980px;margin:auto;padding:28px 20px 110px}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.035em;font-weight:650;margin:2px 0 4px}
+h2{font-size:17px;letter-spacing:-.01em;font-weight:600;margin:36px 0 12px}
+small,.mute{color:var(--mute);font-size:13px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font:inherit;color:inherit}
+button{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:8px 16px;cursor:pointer;transition:background .2s,transform .1s}
+button:hover{background:#ffffff12}button:active{transform:scale(.97)}
+button.main{background:var(--accent);border-color:transparent;color:#121019;font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.brand{display:flex;gap:10px;align-items:center;font-size:18px;letter-spacing:-.03em;font-weight:700}
+.brand i{font-style:normal;font-weight:300;color:var(--mute);margin-left:-9px}
+.brand svg{width:28px;height:28px;color:var(--accent);stroke-width:2}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 12px 32px #0004}
+.hero{margin-top:24px;padding:24px;border-color:#9d8cd940;background:radial-gradient(120% 140% at 100% 0,#9d8cd92e,transparent 60%),var(--card);position:relative;overflow:hidden}
+.hero>svg{position:absolute;right:-34px;bottom:-40px;width:180px;height:180px;stroke-width:.6;color:#9d8cd955}
+.hero h3{font-size:24px;line-height:1.25;letter-spacing:-.02em;margin:10px 0 4px;position:relative;overflow-wrap:anywhere}
+.hero button{margin-top:20px;position:relative}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border-block:1px solid var(--line)}
+.stats div{padding:16px 4px}.stats div+div{border-left:1px solid var(--line);padding-left:16px}
+.stats b{display:block;font-size:26px;font-weight:550;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-top:-2px}.bar span{display:block;height:100%;background:var(--accent);border-radius:4px}
+.item{display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.item>div{flex:1;min-width:0;overflow-wrap:anywhere}.item b{font-weight:550}
+.check{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:1.5px solid #ffffff38;flex:none;position:relative}
+.check:after{content:"";position:absolute;inset:-9px}
+.done .check{background:var(--accent);border-color:var(--accent);color:#121019}.check svg{width:15px;height:15px;stroke-width:2.6}
+.done b{text-decoration:line-through;color:var(--mute)}
+.icon{width:44px;padding:0;border:0;background:none;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;margin-right:6px;border-radius:6px;background:var(--soft);color:#c3b8ea}
+.Sports{--c:var(--sport)}.tag.Sports{background:#8fbfae1c;color:var(--sport)}
+.high{color:var(--bad)}
+.event{display:grid;grid-template-columns:44px 1fr;gap:28px;position:relative;padding-bottom:12px}
+.event time{color:var(--mute);font-size:13px;padding-top:10px;font-variant-numeric:tabular-nums}
+.event:before{content:"";position:absolute;left:57px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--accent));box-shadow:0 0 0 4px var(--bg);z-index:1}
+.event:after{content:"";position:absolute;left:61px;top:20px;bottom:-16px;width:1px;background:var(--line)}
+.event:last-child:after{display:none}
+.event div{padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.event b{display:block;font-weight:550}
+.ring{width:min(300px,76vw);aspect-ratio:1;margin:28px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--p,0%),var(--line) 0);box-shadow:0 0 90px #9d8cd924}
+.ring>span{width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:64px;font-weight:200;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;flex-wrap:wrap}.center{justify-content:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wide{width:100%;margin-top:16px;min-height:52px}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:22px;width:min(440px,94vw);padding:22px;box-shadow:0 24px 80px #000a}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+label{display:block;margin-bottom:12px;color:var(--mute);font-size:13px}
+input,select{display:block;width:100%;min-height:46px;margin-top:5px;padding:8px 12px;background:var(--bg);border:1px solid var(--line);border-radius:11px;font-size:16px;color:var(--text)}
+nav{position:fixed;z-index:2;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:20px;background:#18181fe8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav .brand,nav small{display:none}
+nav button{flex:1;flex-direction:column;gap:2px;padding:6px 0;border:0;background:none;color:var(--mute);font-size:11px}
+nav button[aria-current]{color:#cfc6f2;background:var(--soft)}
+.in{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(min-width:860px){body{padding-left:236px}main{padding:48px 40px}
+nav{top:0;bottom:0;left:0;right:auto;width:236px;flex-direction:column;padding:28px 14px;border-width:0 1px 0 0;border-radius:0}
+nav .brand{display:flex;padding:0 10px 28px}nav small{display:block;margin-top:auto;padding:0 12px}
+nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 12px;font-size:14px}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:32px}.mob{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="view"></main>
+<dialog id="dlg"></dialog>
+<script>
+const KEY='lockedos-v1', $=id=>document.getElementById(id);
+const iso=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const dayOf=ms=>{const d=new Date(ms);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const nice=s=>new Date(s+'T12:00').toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+// Sample data. Weekly events use weekdays: 0 = Sunday.
+const EVENTS=[
+ {days:[1,2,3,4,5],time:'09:00',title:'School',type:'School'},
+ {days:[1,3],time:'17:00',title:'Soccer practice',type:'Sports'},
+ {days:[2,4],time:'16:30',title:'Gym: strength',type:'Sports'},
+ {days:[6],time:'10:00',title:'Soccer game',type:'Sports'},
+ {days:[0],time:'11:00',title:'Recovery run',type:'Sports'},
+ {days:[0],time:'19:00',title:'Plan the week',type:'School'}];
+const sample=()=>({timer:null,history:[],tasks:[
+ ['Finish chemistry assignment','School',0,'High',45],
+ ['Review math notes','School',0,'Medium',30],
+ ['Stretch and mobility','Sports',0,'Low',15],
+ ['Draft English essay','School',2,'High',60],
+ ['Pack soccer bag','Sports',3,'Low',10]
+].map(([title,category,n,priority,mins])=>({id:uid(),title,category,due:iso(n),priority,mins,done:false}))});
+
+let S, page='home', len=25, pick='', note='';
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.tasks))S=sample();
+if(!Array.isArray(S.history))S.history=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const rank={High:0,Medium:1,Low:2};
+const sorted=list=>[...list].sort((a,b)=>a.done-b.done||a.due.localeCompare(b.due)||rank[a.priority]-rank[b.priority]);
+const find=id=>S.tasks.find(t=>t.id===id);
+const btn=(act,text,id='',cls='')=>`<button class="${cls}" data-act="${act}" data-id="${id}">${text}</button>`;
+
+const ico=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const I={home:'<path d="M4 10.5 12 4l8 6.5V20h-5v-5H9v5H4z"/>',tasks:'<rect x="4" y="4" width="16" height="16" rx="5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',planner:'<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/>',edit:'<path d="m5 19 1-4L16 5l3 3L9 18z"/>',plus:'<path d="M12 5v14M5 12h14"/>',tick:'<path d="m5 12.5 4.5 4.500L19 7.500"/>',mark:'<path d="M15.5 4.600A8.200 8.200 0 1 1 8.500 4.600"/><path d="M12 3v8"/>'};
+const brand=`<span class="brand">${ico(I.mark)}Locked<i>OS</i></span>`;
+const addBtn=cls=>btn('add',ico(I.plus)+'Add task','',cls);
+const head=(title,sub,extra='')=>`<div class="top"><div><h1>${title}</h1><p class="mute">${sub}</p></div>${extra}</div>`;
+const taskRow=t=>`<div class="item ${t.done?'done':''}">
+<button class="check" data-act="toggle" data-id="${t.id}" aria-label="${t.done?'Mark not done':'Mark done'}">${t.done?ico(I.tick):''}</button>
+<div><b>${esc(t.title)}</b><br><span class="tag ${esc(t.category)}">${esc(t.category)}</span><small>${t.due<iso()&&!t.done?'<span class="high">Overdue</span> ':''}${nice(t.due)}, ${t.mins} min, <span class="${t.priority==='High'?'high':''}">${t.priority}</span></small></div>
+<button class="icon" data-act="edit" data-id="${t.id}" aria-label="Edit task">${ico(I.edit)}</button></div>`;
+const list=(a,empty)=>a.length?sorted(a).map(taskRow).join(''):`<p class="mute">${empty}</p>`;
+const events=day=>EVENTS.filter(e=>e.days.includes(new Date(day+'T12:00').getDay())).sort((a,b)=>a.time.localeCompare(b.time))
+ .map(e=>`<div class="event ${e.type}"><time>${e.time}</time><div><b>${e.title}</b><small>${e.type}, sample event</small></div></div>`).join('');
+
+const views={
+home(){
+ const today=iso(), t=S.tasks.filter(t=>t.due===today||(!t.done&&t.due<today)||t.doneOn===today);
+ const done=t.filter(t=>t.done).length, next=sorted(S.tasks).find(t=>!t.done);
+ const focus=S.history.filter(h=>h.date===today).reduce((a,h)=>a+h.mins,0);
+ const hr=new Date().getHours(), pct=t.length?Math.round(done/t.length*100):0;
+ const hero=S.timer?`<small>Session ${S.timer.end?'in progress':'paused'}</small><h3>${esc(find(S.timer.taskId)?.title||'Open focus')}</h3>${btn('nav',ico(I.lock)+'Return to Lock Mode','lock','main')}`
+  :next?`<small>Next task</small><h3>${esc(next.title)}</h3><small>${next.mins} min estimated, ${next.priority.toLowerCase()} priority</small><br>${btn('start',ico(I.lock)+'Start focus',next.id,'main')}`
+  :`<small>Next task</small><h3>You’re all caught up</h3>${btn('nav',ico(I.lock)+'Open Lock Mode','lock','main')}`;
+ return `<div class="mob" style="margin-bottom:24px">${brand}</div>${head(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'}))}
+<section class="card hero">${ico(I.mark)}${hero}</section>
+<div class="stats"><div><b>${done}/${t.length}</b><small>Tasks done</small></div><div><b>${focus}</b><small>Focus minutes</small></div><div><b>${pct}%</b><small>Progress today</small></div></div>
+<div class="bar"><span style="width:${pct}%"></span></div>
+<div class="cols"><section><h2>Today’s tasks</h2>${list(t,'Nothing due today.')}${addBtn('')}</section>
+<section><h2>Today’s schedule</h2>${events(today)||'<p class="mute">No events today.</p>'}</section></div>
+<p style="margin-top:40px">${btn('reset','Reset sample data')}</p>`},
+tasks(){return head('Tasks',S.tasks.filter(t=>!t.done).length+' still to do',addBtn('main'))+'<div style="margin-top:24px">'+list(S.tasks,'No tasks yet. Add your first one.')+'</div>'},
+planner(){
+ let h=head('Planner','The next 7 days, with sample events',addBtn(''));
+ const late=S.tasks.filter(t=>!t.done&&t.due<iso());
+ if(late.length)h+=`<h2>Overdue</h2>${list(late,'')}`;
+ for(let i=0;i<7;i++){const d=iso(i);h+=`<h2>${i?nice(d):'Today'}</h2>${events(d)}${sorted(S.tasks.filter(t=>t.due===d)).map(taskRow).join('')}`}
+ return h},
+lock(){
+ const T=S.timer;
+ let h=head('Lock Mode','A focus timer. It doesn’t block other apps yet.');
+ if(note)h+=`<div class="card">${note}</div>`;
+ if(T){const t=find(T.taskId);
+  h+=`<p style="text-align:center;margin-top:28px"><small>${T.end?'Focusing on':'Paused'}</small><br><b>${t?esc(t.title):'Open focus'}</b></p><div class="ring" id="ring"><span id="clock" role="timer"></span></div>
+<div class="row center">${btn('pause',T.end?'Pause':'Resume','','main')}${btn('finish','End session')}</div>`}
+ else{const open=sorted(S.tasks.filter(t=>!t.done));
+  h+=`<div class="ring" style="width:200px;margin:20px auto 4px"><span id="ready" role="timer">${len}:00</span></div><div class="card hero">${ico(I.mark)}<div style="position:relative"><label>Task<select id="pick"><option value="">Open focus (no task)</option>${open.map(t=>`<option value="${t.id}" ${t.id===pick?'selected':''}>${esc(t.title)}</option>`).join('')}</select></label>
+<div class="seg">${[25,50].map(m=>btn('len',m+' min',m,m===len?'main':'')).join('')}</div>${btn('go',ico(I.lock)+'Start session','','main wide')}</div></div>`}
+ h+='<h2>Focus history</h2>'+(S.history.slice(0,10).map(x=>`<div class="item"><div><b>${esc(x.title)}</b><br><small>${nice(x.date)}</small></div>${x.mins} min</div>`).join('')||'<p class="mute">Finished sessions show up here.</p>');
+ return h}
+};
+
+function render(){
+ $('nav').innerHTML=brand+[['home','Home'],['tasks','Tasks'],['planner','Planner'],['lock','Lock Mode']]
+  .map(([k,n])=>`<button data-act="nav" data-id="${k}" ${k===page?'aria-current="page"':''}>${ico(I[k])}${n}</button>`).join('')+'<small>Version 0.1.1</small>';
+ $('view').innerHTML=views[page]();tick();
+}
+const left=()=>S.timer.end?Math.max(0,S.timer.end-Date.now()):S.timer.left;
+function tick(){
+ if(!S.timer)return;
+ const ms=left();
+ if(!ms)return finish();
+ if($('clock')){const s=Math.ceil(ms/1000);
+  $('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  $('ring').style.setProperty('--p',(100-ms/(S.timer.mins*600))+'%')}
+}
+function finish(){
+ const T=S.timer,t=find(T.taskId),mins=Math.floor((T.mins*6e4-left())/6e4);
+ if(mins)S.history.unshift({title:t?t.title:'Open focus',mins,date:T.end&&T.end<Date.now()?dayOf(T.end):iso()});
+ S.timer=null;
+ note=mins?`<b>Session saved: ${mins} min.</b>${t&&!t.done?`<p style="margin-top:10px">${btn('toggle','Mark task done',t.id)}</p>`:''}`:'Session ended. Under 1 minute isn’t saved.';
+ save();render();
+}
+function form(t){
+ const v=t||{title:'',category:'School',due:iso(),priority:'Medium',mins:30};
+ const opts=(a,s)=>a.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('');
+ $('dlg').innerHTML=`<h2 style="margin-top:0">${t?'Edit task':'Add task'}</h2>
+<label>Title<input id="f-title" value="${esc(v.title)}" maxlength="100"></label>
+<label>Category<select id="f-cat">${opts(['School','Sports','Personal'],v.category)}</select></label>
+<label>Due date<input id="f-due" type="date" value="${v.due}"></label>
+<label>Priority<select id="f-pri">${opts(['High','Medium','Low'],v.priority)}</select></label>
+<label>Estimated minutes<input id="f-mins" type="number" inputmode="numeric" min="1" value="${v.mins}"></label>
+<p id="err" class="high"></p><div class="row">${btn('save','Save task',t?t.id:'','main')}${btn('close','Cancel')}${t?btn('del','Delete',t.id):''}</div>`;
+ $('dlg').showModal();
+}
+const confirmBox=(msg,act,label,id)=>{$('dlg').innerHTML=`<p style="margin-bottom:14px">${msg}</p><div class="row">${btn(act,label,id,'main')}${btn('close','Cancel')}</div>`;if(!$('dlg').open)$('dlg').showModal()};
+const close=()=>$('dlg').close();
+
+const actions={
+ nav:k=>{if(page==='lock')note='';if(k!==page){const v=$('view');v.classList.remove('in');void v.offsetWidth;v.classList.add('in')}page=k;scrollTo(0,0)},
+ add:()=>form(),
+ edit:id=>form(find(id)),
+ close,
+ toggle:id=>{const t=find(id);t.done=!t.done;t.doneOn=t.done?iso():null;note=''},
+ save:id=>{
+  const title=$('f-title').value.trim(),due=$('f-due').value,mins=Math.round(+$('f-mins').value);
+  if(!title||!due||!(mins>0)){$('err').textContent='Add a title, a date and a number of minutes.';return}
+  const data={title,due,mins,category:$('f-cat').value,priority:$('f-pri').value};
+  id?Object.assign(find(id),data):S.tasks.push({id:uid(),done:false,...data});close()},
+ del:id=>confirmBox('Delete this task?','delYes','Delete task',id),
+ delYes:id=>{S.tasks=S.tasks.filter(t=>t.id!==id);close()},
+ reset:()=>confirmBox('Replace your tasks and focus history with sample data?','resetYes','Reset data'),
+ resetYes:()=>{S=sample();pick=note='';close()},
+ start:id=>{page='lock';note=S.timer?'A session is already running.':'';pick=id;scrollTo(0,0)},
+ len:m=>{len=+m},
+ go:()=>{pick=$('pick').value;note='';S.timer={taskId:pick,mins:len,end:Date.now()+len*6e4}},
+ pause:()=>{const T=S.timer;if(T.end){T.left=left();T.end=null}else T.end=Date.now()+T.left},
+ finish:()=>finish()
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ if($('pick'))pick=$('pick').value;
+ actions[b.dataset.act](b.dataset.id);save();render();
+});
+setInterval(tick,500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dlg').open&&page!=='lock')render()});
+render();
+</script>
+</body>
+</html>
